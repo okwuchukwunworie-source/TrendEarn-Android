@@ -1,0 +1,588 @@
+[
+  {
+    "name": "Save a profile bio and retain it after logout",
+    "sanity": true,
+    "viewport": "mobile",
+    "covers": [
+      "profile bio editing",
+      "profile bio database persistence",
+      "profile reload after logout and login",
+      "header search",
+      "member discovery",
+      "real member display name on public profile",
+      "exact verification badge on member profile",
+      "profile wall image media",
+      "profile wall video media"
+    ],
+    "description": "Verifies a member can save a personal bio, the bio survives logout and login, and the same saved bio is shown when the member profile is opened through discovery.",
+    "steps": [
+      "Open TrendEarn while signed in as an existing member",
+      "Open Profile and enter a distinctive bio such as \"Creator on TrendEarn\"",
+      "Tap Save profile",
+      "Sign out and sign back in as the same member",
+      "Open Profile and verify the saved bio is still present",
+      "Open the search icon, type the member's real display name, and open the matching People result",
+      "Verify the public profile heading shows the member's real display name instead of \"TrendEarn User\""
+    ],
+    "expected": "The saved bio remains visible after logout and re-authentication and is also visible on the member's public profile, alongside the supplied verification badge and available wall posts."
+  },
+  {
+    "name": "Open an image post in the larger viewer and download it",
+    "viewport": "desktop",
+    "covers": [
+      "image post larger viewer",
+      "post media enlargement",
+      "post media download"
+    ],
+    "description": "Verifies a friend's image post opens prominently and can be downloaded from the viewer.",
+    "steps": [
+      "Open TrendEarn while signed in as a member",
+      "Tap an existing friend's image post",
+      "Tap Download in the post viewer"
+    ],
+    "expected": "The image opens prominently in a large media viewer with a Download button, and activating Download starts the image download."
+  },
+  {
+    "name": "Boost a post once and retain the boost count",
+    "viewport": "mobile",
+    "covers": [
+      "post boost button",
+      "persistent post boost count",
+      "duplicate boost guardrail"
+    ],
+    "description": "Verifies a signed-in member can boost a post and the server prevents the same member from creating a duplicate boost.",
+    "steps": [
+      "Open an existing post",
+      "Tap Boost",
+      "Open the same post again and view its boost count"
+    ],
+    "expected": "A success message confirms the boost, the boost count is shown, and repeating Boost for the same member does not increment it again."
+  },
+  {
+    "name": "Search for a post and open it",
+    "viewport": "desktop",
+    "covers": [
+      "post search",
+      "post result navigation"
+    ],
+    "description": "Verifies searchable post text and creator information can lead directly to the larger post viewer.",
+    "steps": [
+      "Open the search icon",
+      "Type a distinctive word from an existing post caption",
+      "Tap the matching Posts result"
+    ],
+    "expected": "The matching post appears in search results and selecting it opens the larger post viewer."
+  },
+  {
+    "name": "Route notifications to Friends, Inbox, and the alert bell",
+    "viewport": "mobile",
+    "covers": [
+      "friend request notification badge on Friends",
+      "unread message notification badge on Inbox",
+      "other alert badge on notification bell",
+      "notification routing separation"
+    ],
+    "description": "Verifies each notification category is surfaced on its intended navigation control instead of combining all alerts on the top bell.",
+    "steps": [
+      "Open TrendEarn as Actor A and keep the app signed in",
+      "Have Actor B send Actor A a friend request, then verify the Friends icon shows the pending-request badge",
+      "Have Actor B send Actor A a message, then verify the Inbox icon shows the unread-message badge",
+      "Trigger or receive a non-friend TrendEarn alert, then verify the top notification bell shows the alert badge",
+      "Open the top notification bell and verify friend requests and unread messages are not listed there"
+    ],
+    "expected": "Friend-request counts appear on Friends, unread-message counts appear on Inbox, and only other alerts contribute to the top notification bell."
+  },
+  {
+    "name": "Show owner signup alerts in the notification bell",
+    "viewport": "mobile",
+    "covers": [
+      "owner-only new user signup notification",
+      "stored owner notification in bell",
+      "notification badge refresh"
+    ],
+    "description": "Verifies a newly created member generates an owner-only alert that appears in the top notification bell and remains visible after refresh polling.",
+    "steps": [
+      "Sign in as Actor A, the configured TrendEarn owner, and keep the app open",
+      "Have Actor B create a new TrendEarn account successfully",
+      "Verify the owner notification badge appears on the top bell",
+      "Open the notification bell and verify a \"New user signed up\" alert identifies the new member",
+      "Leave the app open for the notification refresh cycle and verify the alert remains available"
+    ],
+    "expected": "Only the configured owner receives the new-user signup alert, and the alert is visible in the top notification panel."
+  },
+  {
+    "name": "Use press-and-hold reactions on a post",
+    "viewport": "mobile",
+    "covers": [
+      "default Like tap",
+      "press-and-hold reaction picker",
+      "emoji reaction selection",
+      "persistent selected reaction",
+      "fully visible Love icon on narrow mobile screens",
+      "open reaction count to view reacting member names"
+    ],
+    "description": "Verifies a normal tap applies the default Like reaction while pressing and holding opens multiple emoji reactions that can be selected and saved.",
+    "steps": [
+      "Open an existing post while signed in",
+      "Tap the Like/reaction button once and verify the Like count increases",
+      "Press and hold the Like/reaction button for about half a second",
+      "Verify the reaction picker appears with Like, Love, Care, Haha, Wow, Sad and Angry choices, with the full Love heart visible and not clipped by the post border on mobile",
+      "Tap Love and verify the button changes to Love and the post reaction count remains updated",
+      "Tap the reaction count under the post and verify a list of reacting members' display names and their reaction icons appears",
+      "Close the names list, refresh or reopen the post and verify Love remains selected for the same member"
+    ],
+    "expected": "A normal tap uses Like, a press-and-hold opens the full reaction picker without clipping the Love icon, selecting a reaction persists, and tapping the reaction count shows the names and reactions of members who reacted."
+  },
+  {
+    "name": "Use visible back navigation from Inbox",
+    "viewport": "mobile",
+    "covers": [
+      "Inbox back navigation",
+      "return to previous view"
+    ],
+    "description": "Verifies the Inbox provides an explicit Back control so members can return to the section they were using before opening Inbox.",
+    "steps": [
+      "Open TrendEarn while signed in as a member",
+      "Open Inbox from another app section",
+      "Tap the visible Back button beside Refresh"
+    ],
+    "expected": "TrendEarn returns to the section that was open before Inbox without requiring the member to tap the Inbox navigation icon."
+  },
+  {
+    "name": "Use the Facebook-style TrendEarn timeline controls",
+    "viewport": "mobile",
+    "covers": [
+      "timeline welcome banner",
+      "story category navigation",
+      "timeline composer controls",
+      "working bottom navigation",
+      "correct notification bell icon",
+      "correct friends people icon in header and bottom navigation",
+      "post promotion visibility",
+      "promotion payment modal",
+      "timeline media rendering"
+    ],
+    "description": "Verifies the refreshed mobile timeline exposes the requested story, composer, feed, promotion payment, and navigation controls without removing existing actions.",
+    "steps": [
+      "Open TrendEarn while signed in",
+      "Verify the welcome banner, Add Story, Your Story, Fashion, Travel, Lifestyle, and Fitness controls are visible",
+      "Tap What’s on your mind and verify the post creator opens",
+      "Return Home and tap Reels, Friends, Inbox, and Earn from the bottom navigation",
+      "Open an owned post and tap Promotion",
+      "Verify the promotion payment panel appears with budget, duration, and Continue to payment controls",
+      "Verify an existing photo post displays its media and creator profile picture when stored media is available"
+    ],
+    "expected": "The timeline matches the supplied dark-blue mobile layout; owned-post Promotion opens the payment panel immediately; and stored post/profile media is rendered when available."
+  },
+  {
+    "name": "Use the expanded Promotion Center while payments are paused",
+    "viewport": "mobile",
+    "covers": [
+      "Promotion Center modes",
+      "Self-Boost packages",
+      "Brand collaboration packages",
+      "Featured placement packages",
+      "paused promotion payment"
+    ],
+    "description": "Verifies the owned-post Promotion action opens the expanded hybrid promotion center without removing the paused payment control.",
+    "steps": [
+      "Open an owned post and tap Promotion",
+      "Switch between Self-Boost, Brand / Collaboration and Featured Slots",
+      "Select a Self-Boost package and verify budget and duration update",
+      "Verify the Continue to payment control remains visible and indicates that payments are paused"
+    ],
+    "expected": "The Promotion Center exposes all three promotion models, package details and transparent split information, while the existing payment control remains safely paused."
+  },
+  {
+    "name": "Keep payment controls visible while payments are paused",
+    "viewport": "mobile",
+    "covers": [
+      "paused promotion payment",
+      "paused verification payment",
+      "payment buttons remain visible"
+    ],
+    "description": "Verifies monetization entry points remain visible for future activation but do not redirect users into an unavailable checkout.",
+    "steps": [
+      "Open an owned post and tap Promotion",
+      "Verify the promotion panel says payments are temporarily paused",
+      "Open Profile, tap Get verified, and verify the verification button remains visible"
+    ],
+    "expected": "Promotion and verification controls remain in place and tapping them does not redirect away from TrendEarn."
+  },
+  {
+    "name": "Use TrendEarn safety center, moderation controls and account deletion",
+    "viewport": "mobile",
+    "covers": [
+      "Sign up entry point opens account creation form",
+      "social sign-in remains available",
+      "social sign-in remains available",
+      "Terms consent before signup",
+      "Safety Center in-app feedback",
+      "report post",
+      "report comment",
+      "report message",
+      "report profile",
+      "block user",
+      "message blocking",
+      "privacy policy",
+      "community guidelines",
+      "child safety",
+      "account deletion"
+    ],
+    "description": "Verifies the in-app safety center, UGC reporting/blocking controls, published policies and account deletion entry point are accessible.",
+    "steps": [
+      "Open account creation and verify Terms consent plus country, language, sex, date of birth and age visibility fields",
+      "Open the menu and tap Safety Center",
+      "Choose Child safety concern, enter a short concern and submit it",
+      "Open a post and use Report",
+      "Open a visible comment and use Report comment",
+      "Open Inbox, open a conversation and use Report on a message plus Block member",
+      "Open a member profile and use Report profile and Block user",
+      "Open the menu and verify Privacy Policy, Terms & Community Guidelines and Child Safety are accessible",
+      "Open Profile settings and verify Delete my TrendEarn account is available"
+    ],
+    "expected": "Users can send safety feedback from inside TrendEarn, report and block UGC/users, read the safety policies including the trendearnsafety@gmail.com contact, and start account deletion from inside TrendEarn. Confirmed deletion also removes comments on the member's posts and both incoming and outgoing follow relationships."
+  },
+  {
+    "name": "Use TrendEarn safety controls and account deletion",
+    "viewport": "mobile",
+    "covers": [
+      "legacy safety controls and account deletion"
+    ],
+    "description": "Verifies the in-app privacy, UGC safety and account controls needed for production hardening.",
+    "steps": [
+      "Open account creation and verify Terms consent plus country, language, sex, date of birth and age visibility fields",
+      "Open a post and use Report",
+      "Open a visible comment and use Report comment",
+      "Open Inbox, open a conversation and use Report on a message plus Block member",
+      "Open a member profile and use Report profile and Block user",
+      "Open the menu and verify Privacy Policy, Terms & Community Guidelines and Child Safety are accessible",
+      "Open Profile settings and verify Delete my TrendEarn account is available"
+    ],
+    "expected": "Users can consent to the rules, report and block, read the safety policies and start account deletion from inside TrendEarn."
+  },
+  {
+    "name": "Reply to a comment with reaction and image",
+    "viewport": "mobile",
+    "covers": [
+      "comment replies",
+      "nested comment thread",
+      "comment press-and-hold reactions",
+      "comment image attachment",
+      "comment reaction persistence"
+    ],
+    "description": "Verifies a member can reply directly to a post comment, attach an image, and use the same press-and-hold reaction picker on the comment or reply.",
+    "steps": [
+      "Open an existing post and load its comments",
+      "Tap Reply on an existing comment",
+      "Choose an image with the comment attachment control and enter reply text",
+      "Post the reply and verify it appears nested under the original comment with the image",
+      "Press and hold the reply reaction button and select Love",
+      "Verify the selected Love reaction remains on the reply"
+    ],
+    "expected": "The reply is saved under the parent comment with its image, and the reply supports the full reaction picker and selected reaction state."
+  },
+  {
+    "name": "Keep Stories separate from the wall and open them by circle",
+    "viewport": "mobile",
+    "covers": [
+      "separate Story feed",
+      "Story circle navigation",
+      "tap-to-view Story",
+      "24-hour Story visibility",
+      "Story media upload without audio attachment"
+    ],
+    "description": "Verifies a Story appears in the circular Story area instead of the main wall and opens only after the circle is tapped, while the current Story composer stays focused on photo or video media.",
+    "steps": [
+      "Open Create and choose an image for a new Story",
+      "Verify there is no audio attachment control in the Story composer",
+      "Post the Story",
+      "Return Home and verify the Story appears in the Story circle row but not as a normal wall post",
+      "Tap the Story circle",
+      "Verify the Story opens in the Story viewer"
+    ],
+    "expected": "Stories remain separate from the main wall until a Story circle is opened, and Story posting no longer offers the audio attachment that was temporarily unreliable."
+  },
+  {
+    "name": "Keep posted comments after reloading and show Love on comments",
+    "viewport": "mobile",
+    "covers": [
+      "comment persistence",
+      "comment reload from server",
+      "visible Love reaction on comments"
+    ],
+    "description": "Verifies a newly posted comment is loaded again from the server and the Love reaction is visibly available on the comment reaction picker.",
+    "steps": [
+      "Open an existing post and load its comments",
+      "Write a distinctive comment and tap Post",
+      "Verify the comment appears",
+      "Reload or reopen the post and load its comments again",
+      "Press and hold the comment reaction button and verify the Love heart is visibly shown",
+      "Select Love and verify the comment shows the Love reaction"
+    ],
+    "expected": "The comment remains present after reloading and the Love reaction is visibly available and selectable on the comment."
+  },
+  {
+    "name": "Clear notification badges after viewing notifications",
+    "viewport": "mobile",
+    "covers": [
+      "notification read state",
+      "notification badge clearing",
+      "new notification badge after a new action"
+    ],
+    "description": "Verifies opening the notification panel clears the current unread badge while a later new notification creates a fresh badge.",
+    "steps": [
+      "Open TrendEarn with an existing unread notification",
+      "Verify the notification bell shows a badge",
+      "Open the notification bell and view the notification",
+      "Close and reopen the bell without any new action",
+      "Verify the badge stays cleared",
+      "Trigger a new notification action and verify the bell shows a new badge"
+    ],
+    "expected": "Viewed notifications no longer produce a badge, and only a genuinely new notification action creates a new badge."
+  },
+  {
+    "name": "Save a post and manage it from the Saved posts library",
+    "viewport": "mobile",
+    "covers": [
+      "save post action",
+      "saved posts library",
+      "remove saved post",
+      "saved state persistence after navigation"
+    ],
+    "description": "Verifies a signed-in member can save a feed post, revisit it in the Saved posts library, and remove it without affecting the original post.",
+    "steps": [
+      "Sign in as an existing TrendEarn member",
+      "Open a feed post and tap Save",
+      "Open the menu and choose Saved posts",
+      "Verify the saved post appears in the library",
+      "Navigate away and return to Saved posts and verify it remains listed",
+      "Tap Remove and verify the saved post disappears while the original post remains in the feed"
+    ],
+    "expected": "Saved posts appear in the dedicated library, remain saved after navigation, and can be removed without deleting the original post."
+  },
+  {
+    "name": "Open Creator Insights and review post performance",
+    "viewport": "mobile",
+    "covers": [
+      "creator insights navigation",
+      "post views likes shares and comments totals",
+      "engagement snapshot",
+      "top performing post",
+      "creator earnings summary",
+      "creator growth milestones",
+      "transparent earnings calculation breakdown",
+      "pending withdrawal status summary",
+      "empty insights state",
+      "weekly performance chart",
+      "monthly performance chart",
+      "publishing-date performance grouping"
+    ],
+    "description": "Verifies a signed-in member can open Creator Insights, review post performance, milestone progress and the transparent current test-version earnings breakdown, and open a post's statistics without changing the underlying post.",
+    "steps": [
+      "Sign in as a TrendEarn member who has at least one post available in the feed",
+      "Open the main menu and choose Creator Insights",
+      "Verify the dashboard displays total views, likes, shares and comments from the member's available posts",
+      "Verify the Creator Growth section shows milestone progress based on current post totals",
+      "Verify the earnings card breaks down views, likes and shares using the current test-version rates and labels them as non-guaranteed test rates",
+      "Verify pending withdrawal totals and recent request statuses appear when withdrawal records exist",
+      "Switch between the 7-day weekly chart and 30-day monthly chart and verify the chart updates or explains when no posts fall in that period",
+      "Open the top-performing post and verify its statistics open",
+      "Return to Creator Insights and choose Open Earn dashboard",
+      "Verify the existing earnings and withdrawal page opens"
+    ],
+    "expected": "Creator Insights shows calculated post totals, earned milestone progress, a transparent calculation using existing test-version rates and withdrawal statuses based on saved records, a top-performing post based on currently available data, weekly and monthly publishing-date charts without misrepresenting lifetime counts as daily totals, and a link to the existing Earn dashboard."
+  },
+  {
+    "name": "Explore Rising Creators and earned achievement badges",
+    "viewport": "mobile",
+    "covers": [
+      "Rising Creators community spotlight",
+      "creator profile navigation from spotlight",
+      "achievement badge progress",
+      "non-cash reward points",
+      "discovery rankings are not paid placement",
+      "personalized creator growth recommendations",
+      "weekly creator action checklist"
+    ],
+    "description": "Verifies members can discover creators based on currently available post performance and see their own milestone-based recognition without implying cash rewards.",
+    "steps": [
+      "Sign in to TrendEarn and open the Home timeline",
+      "Review the Rising Creators section and verify listed creators show available post performance totals",
+      "Tap a creator and verify their profile opens",
+      "Open Creator Insights from the main menu",
+      "Review Your creator badges and verify achieved badges are marked earned while unmet goals remain locked",
+      "Verify the points notice says points are in-app recognition only and do not change the cash balance",
+      "Open Creator Insights and review growth recommendations based on current views, engagement and post activity",
+      "Mark one or more weekly creator actions complete and verify the checklist updates"
+    ],
+    "expected": "TrendEarn offers a Rising Creators spotlight, milestone-based badges, and practical data-informed growth recommendations with an interactive weekly checklist; recognition points remain separate from cash earnings."
+  },
+  {
+    "name": "Plan creator content and track the posting schedule",
+    "viewport": "mobile",
+    "covers": [
+      "Creator Follow-Up and Content Planner",
+      "create content idea",
+      "choose post format and planned date",
+      "mark planned content complete",
+      "delete content plan",
+      "account-scoped local planner persistence"
+    ],
+    "description": "Verifies a creator can save content ideas with a format and planned date, track completion, and retain the plan on the same device without mixing plans between signed-in accounts.",
+    "steps": [
+      "Sign in and open Creator Insights from the main menu",
+      "Scroll to Creator Follow-Up and Content Planner",
+      "Enter a content idea, choose a format and planned date, then save it",
+      "Verify the idea appears in the posting schedule with its date and format",
+      "Mark the planned item complete and verify its status changes",
+      "Refresh Creator Insights and verify the saved item remains on this device",
+      "Delete the item and verify it is removed from the plan"
+    ],
+    "expected": "Creators can organise ideas, assign formats and planned dates, mark items complete and remove them. Plans persist in browser/device storage under the signed-in account key; this is a planning aid and does not publish posts automatically."
+  },
+  {
+    "name": "Review external account deletion requests safely",
+    "viewport": "desktop",
+    "covers": [
+      "public external account deletion request submission",
+      "owner-only deletion request queue",
+      "manual ownership verification state transition",
+      "prevent unverified account deletion",
+      "owner marks deletion processed only after separate completion"
+    ],
+    "description": "Verifies external deletion requests are visible only to the owner, can be marked verified or rejected, and cannot be marked processed before verification; the public form itself does not delete accounts.",
+    "steps": [
+      "Submit an external deletion request using a valid account email on the public Account Deletion page",
+      "Sign in as the configured app owner and open the Owner Control Center",
+      "Refresh the owner moderation queue and locate the request with pending verification status",
+      "Mark ownership verified only after independent verification and confirm its status changes",
+      "Mark deletion completed only after the account has been separately deleted and confirm the processed status",
+      "Verify a non-owner cannot access the owner deletion-request queue"
+    ],
+    "expected": "The public request is recorded without deleting an account; only the owner can review it, and the workflow enforces pending verification → verified → processed or rejected.",
+    "sanity": true
+  },
+  {
+    "name": "Add a ready-made creator idea to the content plan",
+    "viewport": "mobile",
+    "covers": [
+      "creator content idea starter pack",
+      "one-tap idea planning",
+      "idea format and suggested notes",
+      "saved idea appears in planner"
+    ],
+    "description": "Verifies a creator can choose a ready-made idea from the starter library and add it to the content plan without retyping the title.",
+    "steps": [
+      "Sign in and open Creator Insights",
+      "Scroll to Creator Follow-Up and Content Planner",
+      "Find the Content Idea Starter Pack",
+      "Tap Add to plan on one idea",
+      "Verify the selected idea appears in the saved plan with a suggested format, date and notes"
+    ],
+    "expected": "A selected starter idea is added to the creator's device-saved plan with its title, format, suggested date and practical notes; no post is published automatically."
+  },
+  {
+    "name": "Manage blocked accounts and restore owner dashboard access",
+    "viewport": "mobile",
+    "covers": [
+      "blocked accounts list",
+      "unblock previously blocked member",
+      "owner dashboard menu visibility for authorized owner",
+      "owner visitor statistics",
+      "non-owner cannot access owner dashboard"
+    ],
+    "description": "Verifies a member can review blocked accounts and unblock one, while the owner dashboard shortcut and visitor counts remain restricted to the authorized app owner.",
+    "steps": [
+      "Sign in as a member who has at least one blocked account and open Profile",
+      "Open the Blocked Accounts section and verify the blocked member is listed",
+      "Tap Unblock and verify the member is removed from the blocked list",
+      "Sign in as the configured app owner and open the main menu",
+      "Verify Owner Dashboard is available and shows registered profiles, unique members and total visits",
+      "Sign in as a non-owner and verify the Owner Dashboard menu entry is not shown"
+    ],
+    "expected": "Members can manage their own block list and unblock accounts. Only the configured owner sees the Owner Dashboard shortcut and its private visitor statistics."
+  },
+  {
+    "name": "Require adult age confirmation for TrendEarn accounts",
+    "viewport": "mobile",
+    "covers": [
+      "18+ minimum age for manual signup",
+      "backend blocks under-18 manual signup",
+      "social sign-in adult age gate",
+      "age confirmation stored privately",
+      "terms consent for social sign-in",
+      "existing account data preserved"
+    ],
+    "description": "Verifies new manual registrations reject users under 18 and social sign-in accounts without a saved birth date must confirm adult eligibility and accept the Terms before continuing.",
+    "steps": [
+      "Open Sign up and enter a date of birth that makes the applicant 17 years old",
+      "Submit the form and verify the app explains TrendEarn is for adults 18 and over without creating the account",
+      "Start social sign-in with an account whose profile has no birth date",
+      "Verify the adult-access screen requires a date of birth and Terms acceptance",
+      "Enter an adult date of birth, accept the Terms and submit",
+      "Verify the account proceeds and the full birth date is not displayed publicly"
+    ],
+    "expected": "Under-18 registration is rejected in both the interface and backend. Social accounts without age data must pass the server-validated 18+ gate and accept the Terms; existing account records and unrelated TrendEarn features remain intact."
+  },
+  {
+    "name": "Upload a Reel with a visible TrendEarn watermark",
+    "viewport": "mobile",
+    "covers": [
+      "Reel upload size guardrail",
+      "Reel video upload",
+      "TrendEarn watermark on video posts",
+      "Reel playback media refresh"
+    ],
+    "description": "Verifies an eligible small video can be published as a Reel, the player shows the subtle TrendEarn watermark, and an oversized clip is rejected with a clear size message.",
+    "steps": [
+      "Sign in and open Reels",
+      "Choose a video file around 9 MB or smaller and enter a caption",
+      "Post the Reel and verify it appears in the Reels feed with a small TrendEarn mark at the bottom-right of the video",
+      "Choose a video larger than 9 MB and try to post it"
+    ],
+    "expected": "A Reel around 9 MB or smaller uploads and displays the TrendEarn watermark without covering video controls; a video larger than 9 MB is stopped before upload with a clear size-limit message."
+  },
+  {
+    "name": "Download a Reel with a permanent TrendEarn watermark",
+    "viewport": "mobile",
+    "covers": [
+      "downloaded Reel includes embedded TrendEarn branding",
+      "video audio remains present in exported download",
+      "original stored Reel remains unchanged"
+    ],
+    "description": "Verifies downloading a posted Reel exports a playable video with the TrendEarn mark embedded in its frames while leaving the uploaded source unchanged.",
+    "steps": [
+      "Sign in and open a posted Reel that has audio",
+      "Open the Reel post actions and tap Download",
+      "Wait for the watermarked video export to finish and save it",
+      "Play the saved video outside TrendEarn and check the lower corner throughout playback",
+      "Play the same Reel inside TrendEarn and verify the original remains available"
+    ],
+    "expected": "The downloaded video plays with its audio and a visible TrendEarn watermark embedded in the video frames; the original Reel in TrendEarn remains unchanged."
+  },
+  {
+    "name": "Reveal and hide password on manual signup and login",
+    "viewport": "mobile",
+    "covers": ["password visibility toggle", "password remains unchanged when revealed", "signup and login password field"],
+    "description": "Verifies the eye control reveals the entered password and hides it again in the shared manual authentication form.",
+    "steps": ["Open the manual sign-in form", "Enter a password", "Tap the eye icon and verify the typed password is readable", "Tap the eye icon again and verify the password is masked", "Switch to signup and verify the same visibility control is present"],
+    "expected": "The eye control toggles the same password value between visible and masked states in both signup and login."
+  },
+  {
+    "name": "Open interactive Timeline, Friends and Followers profile lists",
+    "viewport": "mobile",
+    "covers": ["clickable timeline statistic", "clickable friends statistic", "clickable followers statistic", "profile list navigation"],
+    "description": "Verifies each profile statistic opens its matching list and account rows navigate to member profiles.",
+    "steps": ["Sign in and open Profile", "Tap Timeline and open one of the listed posts", "Return to Profile and tap Friends", "Open a friend account and verify its profile appears", "Return to Profile and tap Followers", "Open a follower account and verify its profile appears"],
+    "expected": "Timeline opens the member's posts, Friends and Followers open their respective account lists, and selecting an account opens that member's profile."
+  },
+  {
+    "name": "Select a preferred language during signup",
+    "viewport": "mobile",
+    "covers": ["signup language selection", "selected language sent to account creation"],
+    "description": "Verifies signup exposes the available language choices and sends the selected language with the registration request.",
+    "steps": ["Open Create account", "Choose a language from the Language selector", "Complete the required registration fields and submit", "Open the new profile settings and verify the selected language is retained"],
+    "expected": "The selected language is saved with the new account profile and existing login methods remain available."
+  }
+]
