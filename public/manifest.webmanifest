@@ -1,0 +1,23 @@
+{
+  "name": "TrendEarn",
+  "short_name": "TrendEarn",
+  "description": "An 18+ social community to create, share, connect and grow.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f9fc",
+  "theme_color": "#1687d9",
+  "categories": [
+    "social",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./trendearn-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
